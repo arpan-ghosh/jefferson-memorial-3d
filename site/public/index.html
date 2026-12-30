@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jefferson Memorial in 3D</title>
+<meta name="description" content="Walk through the Thomas Jefferson Memorial in your browser, rebuilt from the measured survey drawings.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23274' d='M4 15a12 11 0 0 1 24 0zM3 17h26v2H3zM6 20h2v7H6zm6 0h2v7h-2zm6 0h2v7h-2zm6 0h2v7h-2zM3 28h26v2H3z'/></svg>">
+<style>
+:root{--ink:#f6f1e6;--dim:#f6f1e6b8;--line:#f6f1e640;--glass:#141c22b0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#aeb9c0;color:var(--ink);font:400 16px/1.5 Optima,Candara,"Gill Sans",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,6vw,84px);background:linear-gradient(0deg,#10181eeb 0,#10181e85 42%,#10181e00 75%);transition:opacity .7s,visibility .7s}
+#intro.off{opacity:0;visibility:hidden}
+h1{font:400 clamp(38px,5.6vw,76px)/.95 "Cinzel",Optima,Georgia,serif;margin:0 0 .25em;letter-spacing:-.01em;text-wrap:balance}
+#intro small{color:var(--dim);font-size:13px;margin-top:22px;max-width:70ch}#intro p{max-width:52ch;margin:0 0 28px;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;color:var(--ink);background:var(--glass);border:1px solid var(--line);padding:11px 20px;border-radius:3px;cursor:pointer;min-height:44px}
+button:hover{background:#26343de0}button:focus-visible{outline:2px solid #ffd58a;outline-offset:2px}button.main{background:var(--ink);color:#17212a;border-color:var(--ink)}button.main:hover{background:#fff}button:disabled{opacity:.6;cursor:progress}
+#bar{height:2px;background:var(--line);max-width:420px;margin-top:26px}#bar i{display:block;height:100%;width:0;background:#ffd58a;transition:width .2s}
+#hud{position:fixed;left:0;right:0;bottom:0;padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#hud.on{opacity:1;visibility:visible}#hud>*{pointer-events:auto}#hint{color:var(--ink);background:var(--glass);padding:8px 14px;border-radius:3px;font-size:14px}
+#places{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}#places button{padding:8px 13px;font-size:14px}
+#stick{position:fixed;left:26px;bottom:88px;width:112px;height:112px;border:1px solid var(--line);background:#141c2240;border-radius:50%;display:none;touch-action:none}#stick i{position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:#f6f1e6a0}
+@media(pointer:coarse){#stick.on{display:block}#hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@font-face{font-family:Cinzel;src:url(Cinzel.ttf);font-display:swap}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="3D view of the Jefferson Memorial"></canvas>
+<section id="intro"><h1>Jefferson Memorial</h1>
+<p>Walk up the steps and into the rotunda, early on a June morning. Rebuilt from the 1994 measured drawings and photographs of the Historic American Buildings Survey.</p>
+<div class="row"><button class="main" id="walk" disabled>Loading</button><button id="tour" disabled>Play the tour</button></div><div id="bar"><i></i></div><small>Drawings and photographs: HABS DC-4, Library of Congress. Trees, water and the far shore are placed by eye.</small></section>
+<div id="hud"><div id="hint">W A S D to walk, drag to look, Shift to hurry</div><nav id="places" aria-label="Go to"></nav></div><div id="stick"><i></i></div>
+<script type="module" src="main.js"></script></body></html>
