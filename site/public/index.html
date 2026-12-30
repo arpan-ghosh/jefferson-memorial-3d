@@ -19,7 +19,7 @@ button:hover{background:#26343de0}button:focus-visible{outline:2px solid #ffd58a
 #hud.on{opacity:1;visibility:visible}#hud>*{pointer-events:auto}#hint{color:var(--ink);background:var(--glass);padding:8px 14px;border-radius:3px;font-size:14px}
 #places{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}#places button{padding:8px 13px;font-size:14px}
 #stick{position:fixed;left:26px;bottom:88px;width:112px;height:112px;border:1px solid var(--line);background:#141c2240;border-radius:50%;display:none;touch-action:none}#stick i{position:absolute;left:34px;top:34px;width:44px;height:44px;border-radius:50%;background:#f6f1e6a0}
-@media(pointer:coarse){#stick.on{display:block}#hint{display:none}}
+@media(pointer:coarse){#stick.on{display:block}#hint{display:none}#places{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;min-width:0;scrollbar-width:none}#places button{flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @font-face{font-family:Cinzel;src:url(Cinzel.ttf);font-display:swap}
 </style></head><body>
